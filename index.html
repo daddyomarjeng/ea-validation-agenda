@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA Validation Workshop – Program Agenda</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #1c1cd4;
+      --red:    #cc1111;
+      --green:  #1a8c00;
+      --gold:   #c8960c;
+      --light:  #f4f6fb;
+      --dark:   #1a1a2e;
+      --text:   #2c2c4a;
+      --border: #dde2ef;
+      --shadow: 0 4px 18px rgba(28,28,212,.10);
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--dark) 0%, #0f0f6e 60%, #1a1a7e 100%);
+      color: #fff;
+      padding: 2rem 1.5rem 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.03);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      display: inline-block;
+      background: #fff;
+      border-radius: 12px;
+      padding: .6rem 1.2rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+
+    .logo-wrap img {
+      height: 64px;
+      display: block;
+    }
+
+    header h1 {
+      font-size: clamp(1.2rem, 3.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: .5px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+
+    .theme-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #cdd8ff;
+      font-size: .9rem;
+      font-style: italic;
+      padding: .3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.4rem;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .7rem;
+      margin-top: .2rem;
+    }
+
+    .meta-pill {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 30px;
+      padding: .4rem 1rem;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .meta-pill .icon {
+      font-size: 1rem;
+    }
+
+    /* ── Timeline container ───────────────────────────────────── */
+    main {
+      max-width: 860px;
+      margin: 2.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 0;
+    }
+
+    /* vertical line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 90px;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--blue), var(--green));
+      border-radius: 2px;
+    }
+
+    /* ── Session card ─────────────────────────────────────────── */
+    .session {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .time-col {
+      flex: 0 0 90px;
+      text-align: right;
+      padding-right: 1.1rem;
+      padding-top: .3rem;
+      font-size: .76rem;
+      font-weight: 700;
+      color: #555;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .dot {
+      flex: 0 0 0;
+      position: relative;
+      width: 0;
+    }
+
+    .dot::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 10px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--blue);
+      background: #fff;
+      z-index: 1;
+    }
+
+    .card {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-left: 1.3rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--blue);
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(28,28,212,.14);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .8rem;
+      margin-bottom: .4rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.35;
+    }
+
+    .tag {
+      flex: 0 0 auto;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      padding: .2rem .65rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .card-details {
+      list-style: none;
+      margin-top: .5rem;
+    }
+
+    .card-details li {
+      font-size: .87rem;
+      color: #555;
+      padding: .15rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .card-details li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .speaker {
+      font-size: .87rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: .3rem;
+    }
+
+    /* ── Session type colours ─────────────────────────────────── */
+    /* Registration */
+    .type-registration .card { border-left-color: var(--green); }
+    .type-registration .dot::before { border-color: var(--green); }
+    .type-registration .tag { background: #e8f9e8; color: var(--green); }
+
+    /* Keynote */
+    .type-keynote .card { border-left-color: var(--blue); }
+    .type-keynote .dot::before { border-color: var(--blue); }
+    .type-keynote .tag { background: #e8e8ff; color: var(--blue); }
+
+    /* Photo */
+    .type-photo .card { border-left-color: #7c3aed; }
+    .type-photo .dot::before { border-color: #7c3aed; }
+    .type-photo .tag { background: #f3e8ff; color: #7c3aed; }
+
+    /* Validation */
+    .type-validation .card { border-left-color: var(--red); }
+    .type-validation .dot::before { border-color: var(--red); }
+    .type-validation .tag { background: #ffe8e8; color: var(--red); }
+
+    /* Break */
+    .type-break .card { border-left-color: var(--gold); }
+    .type-break .dot::before { border-color: var(--gold); }
+    .type-break .tag { background: #fff8e1; color: #7a5c00; }
+
+    /* Closing */
+    .type-closing .card { border-left-color: var(--dark); }
+    .type-closing .dot::before { border-color: var(--dark); }
+    .type-closing .tag { background: #e8eaf0; color: var(--dark); }
+
+    /* ── Opening remarks ──────────────────────────────────────── */
+    .type-opening .card { border-left-color: #0891b2; }
+    .type-opening .dot::before { border-color: #0891b2; }
+    .type-opening .tag { background: #e0f7ff; color: #0891b2; }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 1.4rem 1rem;
+      font-size: .82rem;
+    }
+
+    footer strong { color: #fff; }
+
+    /* ── Print ────────────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; }
+      header { background: var(--dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .card:hover { transform: none; }
+      .timeline::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .timeline::before { left: 72px; }
+      .time-col { flex: 0 0 72px; font-size: .7rem; }
+      .card { padding: .8rem 1rem; }
+      .card-title { font-size: .92rem; }
+      .meta-pill { font-size: .8rem; padding: .3rem .8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════  HEADER  ═══════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="GICTA – Leading The Gambia's Digital Journey" />
+    </div>
+
+    <h1>The Gambia Enterprise Architecture (EA)<br>Validation Workshop</h1>
+
+    <div class="theme-badge">Theme: Building an Integrated Digital Government</div>
+
+    <div class="meta-strip">
+      <div class="meta-pill"><span class="icon">📅</span> Wednesday, 20th May 2026</div>
+      <div class="meta-pill"><span class="icon">📍</span> Metzy Residence Hotel</div>
+      <div class="meta-pill"><span class="icon">🕗</span> 8:30 AM – 4:00 PM</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════  MAIN  ════════════════════════════ -->
+<main>
+  <p class="section-label">Program Agenda</p>
+
+  <div class="timeline">
+
+    <!-- 1 ── Registration & Breakfast ─────────────────────────── -->
+    <div class="session type-registration">
+      <div class="time-col">8:30 AM<br>9:00 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Registration &amp; Breakfast</span>
+          <span class="tag">Registration</span>
+        </div>
+        <ul class="card-details">
+          <li>Arrival and Registration – attendees sign in and collect materials.</li>
+          <li>Welcome Coffee (Breakfast) – informal networking over coffee.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2 ── Opening Remarks ──────────────────────────────────── -->
+    <div class="session type-opening">
+      <div class="time-col">9:00 AM<br>9:30 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Opening Remarks</span>
+          <span class="tag">Opening</span>
+        </div>
+        <p class="speaker">Director General, GICTA</p>
+        <ul class="card-details">
+          <li>Welcome address and framing of the workshop mandate.</li>
+          <li>ITU/GovStack and GICTA collaboration on the development of the EA.</li>
+          <li>Outline of workshop objectives and expected outcomes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 ── Keynote – Minister of Public Service ─────────────── -->
+    <div class="session type-keynote">
+      <div class="time-col">9:30 AM<br>9:45 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Keynote Address</span>
+          <span class="tag">Keynote</span>
+        </div>
+        <p class="speaker">Hon. Baboucarr Bouy – Minister of Public Service</p>
+      </div>
+    </div>
+
+    <!-- 4 ── Keynote – ITU/GovStack ──────────────────────────── -->
+    <div class="session type-keynote">
+      <div class="time-col">9:45 AM<br>10:00 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Keynote Address</span>
+          <span class="tag">Keynote</span>
+        </div>
+        <p class="speaker">Emmanuel Niyikora – ITU/GovStack Programme Officer</p>
+      </div>
+    </div>
+
+    <!-- 5 ── Keynote – Minister of Communications ────────────── -->
+    <div class="session type-keynote">
+      <div class="time-col">10:00 AM<br>10:20 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Keynote Address</span>
+          <span class="tag">Keynote</span>
+        </div>
+        <p class="speaker">Hon. Lamin Jabbi – Minister of Communications and Digital Economy</p>
+      </div>
+    </div>
+
+    <!-- 6 ── Photo Session ───────────────────────────────────── -->
+    <div class="session type-photo">
+      <div class="time-col">10:20 AM<br>10:45 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Photo Session</span>
+          <span class="tag">Photo</span>
+        </div>
+        <ul class="card-details">
+          <li>Group photo of all attendees.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7 ── Sectoral Validation – MoFEA (AGD) ──────────────── -->
+    <div class="session type-validation">
+      <div class="time-col">10:45 AM<br>11:15 AM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sectoral Validation – MoFEA (AGD)</span>
+          <span class="tag">Validation</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of MoFEA's Future-State Architecture and Implementation Roadmap.</li>
+          <li>Discussion on integration.</li>
+          <li>Overview by the ITU/GovStack Consultant.</li>
+          <li>Q&amp;A.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 8 ── Sectoral Validation – GRA ──────────────────────── -->
+    <div class="session type-validation">
+      <div class="time-col">11:15 AM<br>12:45 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sectoral Validation – GRA</span>
+          <span class="tag">Validation</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of GRA's Unified Target Architecture and Roadmap.</li>
+          <li>Focus on integration.</li>
+          <li>Overview by the ITU/GovStack Consultant.</li>
+          <li>Q&amp;A.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 9 ── Sectoral Validation – MoH ──────────────────────── -->
+    <div class="session type-validation">
+      <div class="time-col">12:45 PM<br>1:15 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sectoral Validation – MoH</span>
+          <span class="tag">Validation</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of MoH's Future-State Architecture and Roadmap.</li>
+          <li>Focus on integration.</li>
+          <li>Overview by the ITU/GovStack Consultant.</li>
+          <li>Q&amp;A.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 10 ── Lunch Break ────────────────────────────────────── -->
+    <div class="session type-break">
+      <div class="time-col">1:15 PM<br>2:15 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Lunch Break</span>
+          <span class="tag">Break</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 ── Sectoral Validation – MoCDE ───────────────────── -->
+    <div class="session type-validation">
+      <div class="time-col">2:15 PM<br>2:45 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sectoral Validation – MoCDE</span>
+          <span class="tag">Validation</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of MoCDE's role as a key ministry.</li>
+          <li>Roadmap for infrastructure investments.</li>
+          <li>Overview by the ITU/GovStack Consultant.</li>
+          <li>Q&amp;A.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 12 ── National EA Validation – GICTA ────────────────── -->
+    <div class="session type-validation">
+      <div class="time-col">2:45 PM<br>3:15 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">National EA Validation – GICTA</span>
+          <span class="tag">Validation</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of the National EA by GICTA.</li>
+          <li>Overview by the ITU/GovStack Consultant.</li>
+          <li>Q&amp;A.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 13 ── Cross-Ministry Convergence & Wrap-Up ───────────── -->
+    <div class="session type-closing">
+      <div class="time-col">3:15 PM<br>4:00 PM</div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Cross-Ministry Convergence &amp; Wrap-Up</span>
+          <span class="tag">Closing</span>
+        </div>
+        <ul class="card-details">
+          <li>Presentation of convergence findings and resolution of divergences.</li>
+          <li>Agreement on governance arrangements (EA Board, NDGB, National EA Office).</li>
+          <li>Closing remarks by DG GICTA and ITU Consultant.</li>
+          <li>Confirmation of next steps.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+</main>
+
+<!-- ═══════════════════════════  FOOTER  ══════════════════════════ -->
+<footer>
+  <strong>Gambia Information &amp; Communication Technology Authority (GICTA)</strong><br>
+  Leading The Gambia's Digital Journey &nbsp;·&nbsp; National Enterprise Architecture Validation Workshop &nbsp;·&nbsp; 20 May 2026
+</footer>
+
+</body>
+</html>
